@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Local Community Event Portal</title>
+
+  <!-- Bootstrap CSS FIRST -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Your CSS after Bootstrap -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- TASK 3: Internal CSS for welcomeBanner and highlight class -->
+  <style>
+    #welcomeBanner {
+      background-color: blue;
+      color: white;
+      padding: 10px;
+    }
+
+    .highlight {
+      background-color: yellow;
+    }
+  </style>
+
+</head>
+
+<body class="bg-light">
+
+  <!-- Navigation -->
+  <!-- TASK 2: Navigation and Linking -->
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark px-3">
+    <a class="navbar-brand" href="#home">Portal</a>
+    <div class="d-flex gap-3">
+      <a class="nav-link text-white" href="#home">Home</a>
+      <a class="nav-link text-white" href="#events">Events</a>
+      <a class="nav-link text-white" href="#contact">Contact</a>
+      <a class="nav-link text-white" href="help.html" target="_blank">Help</a>
+    </div>
+  </nav>
+
+  <!-- TASK 3: Welcome Message with Styling and ID/Class -->
+  <div id="welcomeBanner">
+    Welcome back!
+    <span style="color: red; font-weight: bold;">Special Offer: 20% off this week!</span>
+    <p class="highlight">Don't miss our upcoming events!</p>
+  </div>
+
+  <!-- TASK 1: Sections with IDs -->
+
+  <!-- Home Section -->
+  <section id="home" class="container my-4">
+    <h1>Welcome to the Local Community Event Portal</h1>
+    <p class="lead">Find and register for events happening in your city.</p>
+  </section>
+
+  <!-- TASK 4: Image Gallery for Community Events -->
+  <!-- Events Section -->
+  <section id="events" class="container my-4">
+    <h2 class="text-primary">Community Events Gallery</h2>
+    <div id="events-container"></div>
+
+    <table class="table table-bordered text-center">
+      <caption>Past Community Events</caption>
+
+      <tr>
+        <td>
+          <img src="music.jfif" alt="Music Festival" title="Annual Music Festival"
+               style="border: 2px solid black; width: 200px; height: 150px;" class="event-img rounded">
+          <p>Music Festival 2024</p>
+        </td>
+        <td>
+          <img src="food.webp" alt="Food Fair" title="City Food Fair"
+               style="border: 2px solid black; width: 200px; height: 150px;" class="event-img rounded">
+          <p>City Food Fair</p>
+        </td>
+        <td>
+          <img src="marathon.jfif" alt="Marathon" title="Community Marathon"
+               style="border: 2px solid black; width: 200px; height: 150px;" class="event-img rounded">
+          <p>Community Marathon</p>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <img src="art.webp" alt="Art Show" title="Local Art Show"
+               style="border: 2px solid black; width: 200px; height: 150px;" class="event-img rounded">
+          <p>Local Art Show</p>
+        </td>
+        <td>
+          <img src="tech.webp" alt="Tech Talk" title="Community Tech Talk"
+               style="border: 2px solid black; width: 200px; height: 150px;" class="event-img rounded">
+          <p>Tech Talk</p>
+        </td>
+        <td>
+          <img src="yoga.avif" alt="Yoga Day" title="Community Yoga Day"
+               style="border: 2px solid black; width: 200px; height: 150px;" class="event-img rounded">
+          <p>Yoga Day</p>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- TASK 5: Event Registration Form -->
+  <section id="register" class="container my-4" style="max-width:500px;">
+    <h2>Event Registration</h2>
+
+    <form id="regForm" onsubmit="showConfirmation(event)">
+
+      <div class="mb-3">
+        <label class="form-label">Name:</label>
+        <input type="text" id="nameField" name="name" class="form-control"
+               placeholder="Enter your name" autofocus required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email:</label>
+        <input type="email" name="email" class="form-control"
+               placeholder="Enter your email" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Date:</label>
+        <input type="date" name="date" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Event Type:</label>
+        <select name="eventType" id="eventTypeSelect" class="form-select" required>
+          <option value="">-- Select Event --</option>
+          <option value="Music Festival">Music Festival</option>
+          <option value="Food Fair">Food Fair</option>
+          <option value="Marathon">Marathon</option>
+          <option value="Tech Talk">Tech Talk</option>
+          <option value="Yoga Day">Yoga Day</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Message:</label>
+        <textarea name="message" class="form-control"
+                  placeholder="Any additional message..." rows="4"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+
+    </form>
+
+    <!-- output tag shows confirmation after submit -->
+    <output id="regOutput" class="d-block mt-3 text-success fw-bold"></output>
+
+  </section>
+
+  <!-- TASK 6: Event Feedback with Event Handling -->
+  <section id="feedback" class="container my-4" style="max-width:500px;">
+    <h2>Event Feedback</h2>
+
+    <!-- onblur: validate phone when user leaves the field -->
+    <div class="mb-3">
+      <label class="form-label">Phone Number:</label>
+      <input type="text" id="phone" class="form-control" placeholder="Enter 10-digit phone"
+             onblur="validatePhone()">
+      <span id="phoneError" class="text-danger small" style="display:none;">
+        Invalid phone number! Must be 10 digits.
+      </span>
+    </div>
+
+    <!-- onchange: show fee when user picks an event -->
+    <div class="mb-3">
+      <label class="form-label">Select Event:</label>
+      <select id="feeSelect" class="form-select" onchange="showFee(this.value)">
+        <option value="">-- Choose Event --</option>
+        <option value="200">Music Festival</option>
+        <option value="100">Food Fair</option>
+        <option value="150">Marathon</option>
+        <option value="50">Tech Talk</option>
+      </select>
+      <p id="eventFee" class="mt-2 text-primary fw-bold"></p>
+    </div>
+
+    <!-- ondblclick: double click to enlarge image -->
+    <div class="mb-3">
+      <label class="form-label">Double-click image to enlarge:</label><br>
+      <img src="event.jpg" alt="Event" id="eventImg"
+           width="200" ondblclick="enlargeImage()" class="img-thumbnail">
+    </div>
+
+    <!-- onkeyup: count characters as user types -->
+    <div class="mb-3">
+      <label class="form-label">Your Feedback:</label>
+      <textarea id="feedbackText" rows="4" class="form-control"
+                placeholder="Write feedback..." onkeyup="countChars()"></textarea>
+      <span id="charCount" class="text-muted small">0 characters</span>
+    </div>
+
+    <!-- onclick: show confirmation on submit -->
+    <button onclick="submitFeedback()" class="btn btn-success w-100">Submit Feedback</button>
+    <div id="feedbackMsg" class="alert alert-success mt-3" style="display:none;">
+      Feedback submitted successfully!
+    </div>
+
+  </section>
+
+  <!-- TASK 7: Video Invite with Media Events -->
+  <section id="video" class="container my-4 text-center">
+    <h2>Event Promo Video</h2>
+
+    <!-- oncanplay fires when video is ready to play -->
+    <video width="400" controls oncanplay="videoReady()" class="rounded shadow" style="max-width:100%;">
+      <source src="promo.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <p id="videoMsg" class="text-success fw-bold mt-2"></p>
+
+  </section>
+
+  <!-- TASK 8: Saving User Preferences -->
+  <section id="preferences" class="container my-4" style="max-width:500px;">
+    <h2>Your Preferences</h2>
+
+    <div class="mb-3">
+      <label class="form-label">Preferred Event Type:</label>
+      <!-- onchange saves selected value to localStorage -->
+      <select id="prefSelect" class="form-select" onchange="savePref()">
+        <option value="">-- Select --</option>
+        <option value="Music Festival">Music Festival</option>
+        <option value="Food Fair">Food Fair</option>
+        <option value="Marathon">Marathon</option>
+        <option value="Tech Talk">Tech Talk</option>
+        <option value="Yoga Day">Yoga Day</option>
+      </select>
+    </div>
+
+    <!-- clears both localStorage and sessionStorage -->
+    <button onclick="clearPrefs()" class="btn btn-outline-danger">Clear Preferences</button>
+    <p id="prefMsg" class="text-success mt-2"></p>
+
+  </section>
+
+  <!-- TASK 9: Geolocation for Event Mapping -->
+  <section id="geo" class="container my-4 text-center">
+    <h2>Find Nearby Events</h2>
+
+    <button onclick="findNearby()" class="btn btn-primary">Find Nearby Events</button>
+    <p id="geoResult" class="mt-3 text-secondary fw-bold"></p>
+
+  </section>
+
+  <!-- TASK 10: Debugging with Chrome DevTools -->
+  <section id="devtools" class="container my-4 text-center">
+    <h2>DevTools Demo</h2>
+    <p class="text-muted">Open Chrome DevTools (F12) and go to the Console tab to see logs.</p>
+    <button onclick="runDebugDemo()" class="btn btn-dark">Run Debug Demo</button>
+    <p id="debugMsg" class="mt-3 text-info fw-bold"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-dark text-white text-center py-3 mt-4">
+    <p class="mb-0">Contact us: events@cityportal.in | Phone: 98765 43210</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Your JS last -->
+  <script src="main.js"></script>
+
+  <script>
+
+    // TASK 5: show confirmation using output tag
+    function showConfirmation(event) {
+      event.preventDefault();
+      var name = document.getElementById('nameField').value;
+      var eventType = document.getElementById('eventTypeSelect').value;
+      document.getElementById('regOutput').value =
+        "Thank you " + name + "! You have registered for " + eventType + ".";
+    }
+
+    // TASK 6: onblur - validate phone number
+    function validatePhone() {
+      var phone = document.getElementById('phone').value;
+      var error = document.getElementById('phoneError');
+      if (phone.length === 10 && !isNaN(phone)) {
+        error.style.display = 'none';
+      } else {
+        error.style.display = 'inline';
+      }
+    }
+
+    // TASK 6: onchange - show event fee
+    function showFee(value) {
+      if (value) {
+        document.getElementById('eventFee').innerText = "Fee: Rs. " + value;
+      } else {
+        document.getElementById('eventFee').innerText = "";
+      }
+    }
+
+    // TASK 6: ondblclick - enlarge image
+    function enlargeImage() {
+      var img = document.getElementById('eventImg');
+      if (img.width === 200) {
+        img.width = 400;
+      } else {
+        img.width = 200;
+      }
+    }
+
+    // TASK 6: onkeyup - count characters
+    function countChars() {
+      var text = document.getElementById('feedbackText').value;
+      document.getElementById('charCount').innerText = text.length + " characters";
+    }
+
+    // TASK 6: onclick - submit feedback
+    function submitFeedback() {
+      document.getElementById('feedbackMsg').style.display = 'block';
+    }
+
+    // TASK 7: oncanplay - video ready message
+    function videoReady() {
+      document.getElementById('videoMsg').innerText = "Video ready to play!";
+    }
+
+    // TASK 7: onbeforeunload - warn before leaving page
+    window.onbeforeunload = function () {
+      var name = document.getElementById('nameField').value;
+      if (name !== "") {
+        return "You have an unfinished form. Are you sure you want to leave?";
+      }
+    };
+
+    // TASK 8: save to localStorage and sessionStorage
+    function savePref() {
+      var selected = document.getElementById('prefSelect').value;
+      localStorage.setItem('preferredEvent', selected);
+      sessionStorage.setItem('sessionEvent', selected);
+      document.getElementById('prefMsg').innerText = "Preference saved: " + selected;
+    }
+
+    // TASK 8: load saved preference on page load
+    function loadPref() {
+      var saved = localStorage.getItem('preferredEvent');
+      if (saved) {
+        document.getElementById('prefSelect').value = saved;
+        document.getElementById('prefMsg').innerText = "Loaded saved preference: " + saved;
+      }
+    }
+
+    // TASK 8: clear both storages
+    function clearPrefs() {
+      localStorage.clear();
+      sessionStorage.clear();
+      document.getElementById('prefSelect').value = '';
+      document.getElementById('prefMsg').innerText = "Preferences cleared!";
+    }
+
+    loadPref();
+
+    // TASK 9: geolocation
+    function findNearby() {
+      var result = document.getElementById('geoResult');
+      result.innerText = "Getting your location...";
+
+      if (!navigator.geolocation) {
+        result.innerText = "Geolocation is not supported by your browser.";
+        return;
+      }
+
+      var options = {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+      };
+
+      function onSuccess(position) {
+        var lat = position.coords.latitude;
+        var lon = position.coords.longitude;
+        result.innerText = "Latitude: " + lat + ", Longitude: " + lon;
+      }
+
+      function onError(error) {
+        if (error.code === error.PERMISSION_DENIED) {
+          result.innerText = "Permission denied. Please allow location access.";
+        } else if (error.code === error.POSITION_UNAVAILABLE) {
+          result.innerText = "Location information unavailable.";
+        } else if (error.code === error.TIMEOUT) {
+          result.innerText = "Request timed out. Try again.";
+        }
+      }
+
+      navigator.geolocation.getCurrentPosition(onSuccess, onError, options);
+    }
+
+    // TASK 10: DevTools console demo
+    function runDebugDemo() {
+      console.log("Hello from Community Portal!");
+      console.log("This is a log message");
+      console.warn("This is a warning message");
+      console.error("This is an error message");
+
+      var x = 10;
+      var y = 20;
+      console.log("x =", x, "y =", y, "sum =", x + y);
+
+      document.getElementById('debugMsg').innerText =
+        "Check the Console tab in DevTools (F12) to see the output!";
+    }
+
+    // runs on page load - visible in console
+    console.log("Page loaded successfully!");
+
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* =========================
+   UNIVERSAL SELECTOR RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY STYLING
+========================= */
+
+body {
+    background-color: white;
+    background-image: url("background.jpg");
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    color: #222;
+    padding: 20px;
+}
+
+
+/* =========================
+   MAIN HEADER STYLING
+========================= */
+
+#mainHeader {
+    background: linear-gradient(to right, #007BFF, #00C6FF);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* =========================
+   HEADING STYLES
+========================= */
+
+h2 {
+    color: #0056b3;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   GROUPING SELECTOR
+========================= */
+
+h3,
+p {
+    color: rgba(0, 0, 0, 0.8);
+    line-height: 1.6;
+}
+
+
+/* =========================
+   EVENT CARD STYLING
+========================= */
+
+.eventCard {
+    background-color: white;
+    border: 2px solid #cccccc;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+
+/* =========================
+   TYPOGRAPHY STYLING
+========================= */
+
+.description {
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 400;
+    text-align: justify;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   CTA BUTTON STYLING
+========================= */
+
+.cta-button {
+    background-color: #007BFF;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* =========================
+   LINK STYLING
+========================= */
+
+a:link {
+    color: blue;
+    text-decoration: none;
+}
+
+a:hover {
+    color: red;
+}
+
+a:active {
+    color: green;
+}
+
+a:visited {
+    color: purple;
+}
+
+
+/* =========================
+   LIST STYLING
+========================= */
+
+ul {
+    list-style-type: square;
+    list-style-position: inside;
+}
+
+nav ul {
+    list-style-type: none;
+}
+
+li {
+    padding: 10px;
+    margin: 5px 0;
+}
+
+
+/* =========================
+   TABLE STYLING
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    margin-top: 20px;
+}
+
+th,
+td {
+    border: 1px solid black;
+    padding: 10px;
+}
+
+th {
+    background-color: #007BFF;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+
+/* =========================
+   FORM FIELD OUTLINE
+========================= */
+
+input:focus {
+    outline: 2px solid red;
+}
+
+
+/* =========================
+   VISIBILITY EXAMPLE
+========================= */
+
+.hiddenBox {
+    visibility: hidden;
+}
+
+.noneBox {
+    display: none;
+}
+
+
+/* =========================
+   MULTI COLUMN LAYOUT
+========================= */
+
+.newsArticle {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid gray;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    nav ul {
+        display: block;
+    }
+
+    img {
+        width: 50%;
+        height: auto;
+    }
+
+    .eventCard {
+        width: 90%;
+    }
+}
